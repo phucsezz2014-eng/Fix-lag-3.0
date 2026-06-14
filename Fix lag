@@ -1,0 +1,78 @@
+-- 1. Find the local player and bind the GUI to their screen
+local player = game.Players.LocalPlayer
+local screenGui = Instance.new("ScreenGui")
+screenGui.Name = "MyScriptMenu"
+screenGui.ResetOnSpawn = false -- Keeps the menu visible even after the player dies/respawns
+screenGui.Parent = player:WaitForChild("PlayerGui")
+
+-- 2. CREATE THE MAIN MENU FRAME
+local mainFrame = Instance.new("Frame")
+mainFrame.Size = UDim2.new(0, 250, 0, 180) -- Width 250, Height 180 pixels
+mainFrame.Position = UDim2.new(0.5, -125, 0.4, -90) -- Centers the menu on the screen
+mainFrame.BackgroundColor3 = Color3.fromRGB(30, 30, 30) -- Dark grey background color
+mainFrame.BorderSizePixel = 2
+mainFrame.Active = true
+mainFrame.Draggable = true -- Allows you to hold and drag the menu around your mobile screen
+mainFrame.Parent = screenGui
+
+-- 3. CREATE THE MENU TITLE (TextLabel)
+local title = Instance.new("TextLabel")
+title.Size = UDim2.new(1, 0, 0, 30)
+title.BackgroundColor3 = Color3.fromRGB(45, 45, 45)
+title.Text = "  HACK/SCRIPT MENU"
+title.TextColor3 = Color3.fromRGB(255, 255, 255)
+title.TextSize = 14
+title.Font = Enum.Font.SourceSansBold
+title.TextXAlignment = Enum.TextXAlignment.Left -- Aligns text to the left side
+title.Parent = mainFrame
+
+-- 4. CREATE THE CLOSE BUTTON (The "X" button)
+local closeButton = Instance.new("TextButton")
+closeButton.Size = UDim2.new(0, 30, 0, 30)
+closeButton.Position = UDim2.new(1, -30, 0, 0)
+closeButton.BackgroundColor3 = Color3.fromRGB(200, 50, 50) -- Red color
+closeButton.Text = "X"
+closeButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+closeButton.TextSize = 14
+closeButton.Parent = mainFrame
+
+-- Click event to hide the menu when pressing "X"
+closeButton.MouseButton1Click:Connect(function()
+    mainFrame.Visible = false
+end)
+
+-- 5. CREATE THE FUNCTION BUTTON (e.g., Speed Hack / Auto Farm button)
+local functionButton = Instance.new("TextButton")
+functionButton.Size = UDim2.new(0, 200, 0, 40)
+functionButton.Position = UDim2.new(0.5, -100, 0.5, -10) -- Centers the button inside the frame
+functionButton.BackgroundColor3 = Color3.fromRGB(0, 150, 100) -- Green color
+functionButton.Text = "ACTIVATE FUNCTION"
+functionButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+functionButton.TextSize = 16
+functionButton.Font = Enum.Font.SourceSansBold
+functionButton.Parent = mainFrame
+
+-- Click event when you tap the function button on your mobile screen
+functionButton.MouseButton1Click:Connect(function()
+    -- Place your custom script features here (This example increases walk speed)
+    local character = player.Character or player.CharacterAdded:Wait()
+    if character and character:FindFirstChild("Humanoid") then
+        character.Humanoid.WalkSpeed = 50 -- Makes the character run 3x faster than normal
+        functionButton.Text = "SPEED ACTIVATED!"
+    end
+end)
+--Script have 2 FUNCTIONButton--
+--1.first functionButton is fix-- lag
+when turn on the script Auto Reduce graphics to the lowest setting
+the graphics made gray and and stretch it out a little
+The effects are minimized and become large or small black squares
+The sky become gray and bland
+player become gray and bland
+end
+--2.the second functionButton is show fps--
+when turn on the functionButton script auto show fps player in the left corner of the screen
+end
+if Players activate script twice
+first script disappear
+second script is appear
+end
